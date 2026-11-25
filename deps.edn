@@ -1,11 +1,11 @@
 {:paths ["src"]
- :deps {org.clojure/clojure {:mvn/version "1.12.6"}
+ :deps {org.clojure/clojure {:mvn/version "1.12.7"}
         com.github.franks42/cedn {:mvn/version "1.6.1"}
         com.github.franks42/uuidv7 {:mvn/version "0.7.3"}
         ;; BouncyCastle for secp256k1 ECDSA. Required only on the JVM
         ;; side — bb's SCI class allowlist excludes BC, so signet's
         ;; secp256k1 paths (signet.impl.jvm-secp256k1) are JVM-only.
-        org.bouncycastle/bcprov-jdk18on {:mvn/version "1.86"}
+        org.bouncycastle/bcprov-jdk18on {:mvn/version "1.87"}
         ;; libsodium binding for the default backend (signet.impl.sodium).
         ;; Needs libsodium >= 1.0.19 installed and JDK 25+; the JCA backend
         ;; (-Dsignet.backend=jca) loads none of it.
@@ -25,6 +25,6 @@
   ;; JCA backend, only on explicit request: clojure -M:test:jca
   :jca {:jvm-opts ["-Dsignet.backend=jca"]}
 
-  :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.6"}
-                 slipset/deps-deploy {:mvn/version "0.2.2"}}
+  :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}
+                 slipset/deps-deploy {:mvn/version "0.2.5"}}
           :ns-default build}}}

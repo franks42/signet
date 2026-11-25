@@ -46,6 +46,11 @@
   (`hkdf-material`, `temp-hkdf`, `internal-hkdf`, `internal-wrap`);
   `snapshot` takes wrap parameters instead of a wrapping function.
 
+### Dependencies
+
+- clojure 1.12.6 → 1.12.7, BouncyCastle (bcprov-jdk18on) 1.86 → 1.87;
+  build: tools.build 0.10.6 → 0.10.14, deps-deploy 0.2.2 → 0.2.5.
+
 ## 0.10.0 (2026-09-28)
 
 ### Added
