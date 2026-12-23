@@ -182,6 +182,12 @@ and push when he asks.
   Frank's approval.
 - **Next:** the TODO's "Order (proposed)" and its "Open questions"
   (Frank's answers pending). Nothing is started.
+- **Pending: libsodium 1.0.23** (2026-12-22). Tested OK on macOS with
+  signet and nacljc; no code changes needed, only the Linux CI pins and
+  docs in both repos. Frank chose to wait for Homebrew
+  (homebrew-core PR 333965). Upstream re-issued the tarball: the current
+  SHA-256 starts `7a43b975`. Resume with "check libsodium"; the full
+  steps are in the auto-memory `libsodium-1023-update`.
 - **Markdown docs:** Frank reads and edits them in editmd (rules in the
   global CLAUDE.md: targeted Edit, never perl/sed on docs; Open questions
   and Decisions sections; editmd's style). `bb md` checks the style and
@@ -341,8 +347,8 @@ test/signet/consumer_check.clj.
 
 ```bash
 bb test:jvm          # full suite, JCA backend (clojure -M:test:jca): 247 tests / 1120 assertions
-bb test:jvm-sodium   # full suite, libsodium backend (247 / 1335) + JCA-vs-libsodium parity
-bb test:bb-sodium    # full suite on babashka, default backend (libsodium): 237 / 1306 (all but secp256k1)
+bb test:jvm-sodium   # full suite, libsodium backend (248 / 1351) + JCA-vs-libsodium parity
+bb test:bb-sodium    # full suite on babashka, default backend (libsodium): 238 / 1322 (all but secp256k1)
 bb test:fail-closed  # without libsodium the default refuses to load and names the JCA opt-in
 bb smoke             # bb smoke suite (JCA, asked for): 9 tests
 bb test:no-sodium    # lint + fmt + JCA suite + bb smoke (no native libsodium needed)
